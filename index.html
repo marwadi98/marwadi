@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Tagda Profile</title>
-    <!-- मॉडर्न फॉन्ट -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -24,7 +23,6 @@
             position: relative;
         }
 
-        /* फुल-स्क्रीन 3D नियॉन टच और कर्सर कैनवास */
         #neonCanvas {
             position: fixed;
             top: 0;
@@ -35,7 +33,6 @@
             pointer-events: none;
         }
 
-        /* बैकग्राउंड कर्सर / टच ग्लो */
         .cursor-glow {
             position: fixed;
             top: 0;
@@ -52,7 +49,6 @@
             transition: opacity 0.45s ease;
         }
 
-        /* बैकग्राउंड में स्मूथ लाइटिंग */
         .circle {
             position: absolute;
             border-radius: 50%;
@@ -62,43 +58,15 @@
             animation: floatBg 10s infinite alternate ease-in-out;
         }
 
-        .circle1 {
-            width: 320px;
-            height: 320px;
-            background: #ff007f;
-            top: 5%;
-            left: 15%;
-        }
-
-        .circle2 {
-            width: 380px;
-            height: 380px;
-            background: #00f2fe;
-            bottom: 5%;
-            right: 15%;
-            animation-delay: -5s;
-        }
-
-        .circle3 {
-            width: 220px;
-            height: 220px;
-            background: #7c3aed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0.4;
-        }
+        .circle1 { width: 320px; height: 320px; background: #ff007f; top: 5%; left: 15%; }
+        .circle2 { width: 380px; height: 380px; background: #00f2fe; bottom: 5%; right: 15%; animation-delay: -5s; }
+        .circle3 { width: 220px; height: 220px; background: #7c3aed; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.4; }
 
         @keyframes floatBg {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            100% {
-                transform: translate(40px, 60px) scale(1.15);
-            }
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.15); }
         }
 
-        /* प्रोफाइल कार्ड */
         .profile-container {
             position: relative;
             z-index: 10;
@@ -117,20 +85,12 @@
             border: 1px solid rgba(255, 255, 255, 0.14);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
             text-align: center;
             transition: transform 0.25s ease, box-shadow 0.35s ease;
             transform-style: preserve-3d;
         }
 
-        .profile-card:hover {
-            box-shadow: 0 35px 75px rgba(0, 0, 0, 0.75),
-                        0 0 38px rgba(0, 242, 254, 0.18),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.32);
-        }
-
-        /* कार्ड के अंदर का नियॉन कैनवास और ग्लो */
         #cardNeonCanvas {
             position: absolute;
             inset: 0;
@@ -156,12 +116,8 @@
             transition: opacity 0.35s ease;
         }
 
-        .card-content {
-            position: relative;
-            z-index: 6;
-        }
+        .card-content { position: relative; z-index: 6; }
 
-        /* इमेज बॉक्स (घूमती हुई निऑन लाइट) */
         .img-wrapper {
             position: relative;
             width: 146px;
@@ -181,11 +137,7 @@
             box-shadow: 0 0 25px rgba(0, 242, 254, 0.45);
         }
 
-        @keyframes spinRing {
-            100% {
-                transform: rotate(360deg);
-            }
-        }
+        @keyframes spinRing { 100% { transform: rotate(360deg); } }
 
         .img-box {
             position: relative;
@@ -198,19 +150,8 @@
             z-index: 2;
         }
 
-        .img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .img-wrapper:hover .img-box img {
-            transform: scale(1.08);
-        }
-
-        /* टेक्स्ट स्टाइल */
         .name {
             color: #ffffff;
             font-size: 33px;
@@ -220,7 +161,6 @@
             margin-bottom: 18px;
         }
 
-        /* बीच वाली एस्थेटिक लाइन */
         .bio-box {
             position: relative;
             text-align: left;
@@ -228,7 +168,7 @@
             font-size: 13px;
             font-weight: 500;
             line-height: 1.75;
-            margin-bottom: 30px;
+            margin-bottom: 22px;
             padding: 13px 16px;
             border-radius: 16px;
             background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(255, 0, 127, 0.07));
@@ -236,7 +176,6 @@
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             border-right: 1px solid rgba(255, 255, 255, 0.06);
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.06);
         }
 
         .bio-tag {
@@ -249,17 +188,33 @@
             font-weight: 700;
         }
 
-        /* सोशल बटन्स */
-        .social-buttons {
+        .audio-bar {
             display: flex;
-            flex-direction: column;
-            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(7, 9, 19, 0.55);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            color: #e2e8f0;
+            font-size: 11.5px;
         }
 
-        .button-row {
-            display: flex;
-            gap: 12px;
+        .audio-btn {
+            border: 1px solid rgba(0, 242, 254, 0.6);
+            background: rgba(0, 242, 254, 0.14);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
         }
+
+        .social-buttons { display: flex; flex-direction: column; gap: 14px; }
+        .button-row { display: flex; gap: 12px; }
 
         .btn {
             text-decoration: none;
@@ -267,12 +222,11 @@
             border-radius: 16px;
             font-size: 12px;
             font-weight: 600;
-            letter-spacing: 0.6px;
             color: #fff;
             border: 1.5px solid;
             background: rgba(7, 9, 19, 0.45);
             flex: 1;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -280,57 +234,20 @@
             gap: 8px;
         }
 
-        .btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-            flex-shrink: 0;
-        }
+        .btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .btn-youtube { border-color: rgba(255, 0, 0, 0.65); }
+        .btn-insta { border-color: rgba(0, 242, 254, 0.65); }
+        .btn-bhai-insta { border-color: rgba(124, 58, 237, 0.75); }
+        .btn-whatsapp { border-color: rgba(37, 211, 102, 0.65); }
 
-        .btn:active {
-            transform: scale(0.95);
-        }
-
-        .btn-youtube {
-            border-color: rgba(255, 0, 0, 0.65);
-        }
-        .btn-youtube:hover {
-            background: #ff0000;
-            border-color: #ff0000;
-            box-shadow: 0 0 22px rgba(255, 0, 0, 0.65);
-            transform: translateY(-2px);
-        }
-
-        .btn-insta {
-            border-color: rgba(0, 242, 254, 0.65);
-        }
-        .btn-insta:hover {
-            background: #00f2fe;
-            border-color: #00f2fe;
-            color: #070913;
-            box-shadow: 0 0 22px rgba(0, 242, 254, 0.65);
-            transform: translateY(-2px);
-        }
-
-        .btn-bhai-insta {
-            border-color: rgba(124, 58, 237, 0.75);
-        }
-        .btn-bhai-insta:hover {
-            background: #7c3aed;
-            border-color: #7c3aed;
-            box-shadow: 0 0 22px rgba(124, 58, 237, 0.65);
-            transform: translateY(-2px);
-        }
-
-        .btn-whatsapp {
-            border-color: rgba(37, 211, 102, 0.65);
-        }
-        .btn-whatsapp:hover {
-            background: #25D366;
-            border-color: #25D366;
-            color: #070913;
-            box-shadow: 0 0 22px rgba(37, 211, 102, 0.65);
-            transform: translateY(-2px);
+        .yt-frame-wrap {
+            position: fixed;
+            width: 1px;
+            height: 1px;
+            opacity: 0.01;
+            pointer-events: none;
+            bottom: 0;
+            right: 0;
         }
     </style>
 </head>
@@ -338,7 +255,6 @@
 
     <audio id="clickAudio" src="https://www.image2url.com/r2/default/audio/1783451064271-28e94ee6-7ce0-47de-a863-8b09f0ef644f.mp3" preload="auto"></audio>
 
-    <!-- बैकग्राउंड लाइट इफेक्ट्स -->
     <div class="cursor-glow" id="cursorGlow"></div>
     <canvas id="neonCanvas"></canvas>
 
@@ -348,7 +264,6 @@
 
     <div class="profile-container">
         <div class="profile-card" id="profileCard">
-            <!-- कार्ड के अंदर का नियॉन ग्लो और कैनवास -->
             <div class="card-inner-glow" id="cardInnerGlow"></div>
             <canvas id="cardNeonCanvas"></canvas>
 
@@ -365,6 +280,11 @@
                 <div class="bio-box">
                     <span class="bio-tag">// Vibe &amp; Craft</span>
                     <p>Crafting neon aesthetics, clean code &amp; raw energy — not just work, it's a lifestyle.</p>
+                </div>
+
+                <div class="audio-bar">
+                    <span>Track: Boss Ko Swabhav Dhyan Koni (YT)</span>
+                    <button type="button" class="audio-btn" id="toggleTrackBtn" onclick="startTrack()">Play Track</button>
                 </div>
 
                 <div class="social-buttons">
@@ -394,269 +314,42 @@
         </div>
     </div>
 
+    <div class="yt-frame-wrap">
+        <iframe
+            id="ytPlayer"
+            src="https://www.youtube.com/embed/JSfZR1gxR9w?autoplay=1&enablejsapi=1&playsinline=1"
+            allow="autoplay; encrypted-media"
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+    </div>
+
     <script>
+        let trackStarted = false;
+        function startTrack() {
+            const iframe = document.getElementById('ytPlayer');
+            const btn = document.getElementById('toggleTrackBtn');
+            if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage(
+                    JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+                    '*'
+                );
+            }
+            trackStarted = true;
+            if (btn) btn.textContent = 'Playing';
+        }
+
         function playClick() {
             const audio = document.getElementById('clickAudio');
             if (audio) {
                 audio.currentTime = 0;
                 audio.play().catch(() => {});
             }
+            if (!trackStarted) startTrack();
         }
 
-        const bgCanvas = document.getElementById('neonCanvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        const card = document.getElementById('profileCard');
-        const cardCanvas = document.getElementById('cardNeonCanvas');
-        const cardCtx = cardCanvas.getContext('2d');
-        const cursorGlow = document.getElementById('cursorGlow');
-        const cardInnerGlow = document.getElementById('cardInnerGlow');
-
-        const colors = ['#00f2fe', '#ff007f', '#7c3aed', '#00ff87'];
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        function createLayer(canvas, ctx, isCard = false) {
-            return {
-                canvas,
-                ctx,
-                isCard,
-                particles: [],
-                ripples: [],
-                trail: [],
-                targetX: 0,
-                targetY: 0,
-                currentX: 0,
-                currentY: 0,
-                initialized: false,
-                idleTimer: null
-            };
-        }
-
-        const bgLayer = createLayer(bgCanvas, bgCtx, false);
-        const cardLayer = createLayer(cardCanvas, cardCtx, true);
-
-        function resizeLayers() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-            bgCanvas.width = window.innerWidth * dpr;
-            bgCanvas.height = window.innerHeight * dpr;
-            bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const rect = card.getBoundingClientRect();
-            cardCanvas.width = Math.max(1, rect.width) * dpr;
-            cardCanvas.height = Math.max(1, rect.height) * dpr;
-            cardCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resizeLayers();
-        window.addEventListener('resize', resizeLayers);
-
-        class Particle {
-            constructor(x, y, burst = false) {
-                this.x = x;
-                this.y = y;
-                this.size = burst ? Math.random() * 4.5 + 1.8 : Math.random() * 3.8 + 1.4;
-                this.speedX = burst ? (Math.random() - 0.5) * 5.2 : (Math.random() - 0.5) * 2.2;
-                this.speedY = burst ? (Math.random() - 0.5) * 5.2 : (Math.random() - 0.5) * 2.2;
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-                this.life = 1;
-                this.decay = burst ? 0.026 : 0.03;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                this.life -= this.decay;
-                if (this.size > 0.2) this.size -= 0.055;
-            }
-            draw(ctx) {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.life);
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 14;
-                ctx.shadowColor = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        class Ripple {
-            constructor(x, y, maxRadius = 88) {
-                this.x = x;
-                this.y = y;
-                this.radius = 5;
-                this.maxRadius = maxRadius;
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-                this.life = 1;
-            }
-            update() {
-                this.radius += 3.5;
-                this.life = 1 - this.radius / this.maxRadius;
-            }
-            draw(ctx) {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.life);
-                ctx.strokeStyle = this.color;
-                ctx.lineWidth = 2.4;
-                ctx.shadowBlur = 16;
-                ctx.shadowColor = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-            }
-        }
-
-        function pushTrail(layer, x, y, glowEl, glowSize, count = 2) {
-            layer.targetX = x;
-            layer.targetY = y;
-            if (!layer.initialized) {
-                layer.currentX = x;
-                layer.currentY = y;
-                layer.initialized = true;
-            }
-            glowEl.style.opacity = '1';
-            clearTimeout(layer.idleTimer);
-            layer.idleTimer = setTimeout(() => {
-                glowEl.style.opacity = '0';
-            }, 850);
-
-            layer.trail.push({
-                x,
-                y,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                life: 1
-            });
-            if (layer.trail.length > 20) layer.trail.shift();
-
-            for (let i = 0; i < count; i++) {
-                layer.particles.push(new Particle(x, y, false));
-            }
-        }
-
-        function pushBurst(layer, x, y, glowEl, maxRadius = 88) {
-            layer.targetX = x;
-            layer.targetY = y;
-            if (!layer.initialized) {
-                layer.currentX = x;
-                layer.currentY = y;
-                layer.initialized = true;
-            }
-            glowEl.style.opacity = '1';
-            clearTimeout(layer.idleTimer);
-            layer.idleTimer = setTimeout(() => {
-                glowEl.style.opacity = '0';
-            }, 850);
-
-            layer.ripples.push(new Ripple(x, y, maxRadius));
-            for (let i = 0; i < 12; i++) {
-                layer.particles.push(new Particle(x, y, true));
-            }
-        }
-
-        function handleMove(clientX, clientY) {
-            pushTrail(bgLayer, clientX, clientY, cursorGlow, 280, 2);
-
-            const rect = card.getBoundingClientRect();
-            const inside =
-                clientX >= rect.left &&
-                clientX <= rect.right &&
-                clientY >= rect.top &&
-                clientY <= rect.bottom;
-
-            if (inside) {
-                const lx = clientX - rect.left;
-                const ly = clientY - rect.top;
-                pushTrail(cardLayer, lx, ly, cardInnerGlow, 210, 3);
-
-                // हल्का 3D tilt (सिर्फ़ pointer/mouse पर)
-                const rotateY = ((lx / rect.width) - 0.5) * 10;
-                const rotateX = (0.5 - (ly / rect.height)) * 10;
-                card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-            } else {
-                card.style.transform = '';
-                cardInnerGlow.style.opacity = '0';
-            }
-        }
-
-        function handleDown(clientX, clientY) {
-            pushBurst(bgLayer, clientX, clientY, cursorGlow, 96);
-
-            const rect = card.getBoundingClientRect();
-            if (
-                clientX >= rect.left &&
-                clientX <= rect.right &&
-                clientY >= rect.top &&
-                clientY <= rect.bottom
-            ) {
-                pushBurst(cardLayer, clientX - rect.left, clientY - rect.top, cardInnerGlow, 72);
-            }
-        }
-
-        window.addEventListener('pointermove', (e) => handleMove(e.clientX, e.clientY), { passive: true });
-        window.addEventListener('pointerdown', (e) => handleDown(e.clientX, e.clientY), { passive: true });
-        window.addEventListener('pointerleave', () => {
-            cursorGlow.style.opacity = '0';
-            cardInnerGlow.style.opacity = '0';
-            card.style.transform = '';
-        });
-
-        function renderLayer(layer, width, height, glowEl, halfGlow) {
-            const { ctx } = layer;
-            ctx.clearRect(0, 0, width, height);
-
-            if (layer.initialized) {
-                layer.currentX += (layer.targetX - layer.currentX) * 0.17;
-                layer.currentY += (layer.targetY - layer.currentY) * 0.17;
-                glowEl.style.transform = `translate3d(${layer.currentX - halfGlow}px, ${layer.currentY - halfGlow}px, 0)`;
-            }
-
-            for (let i = layer.trail.length - 1; i >= 0; i--) {
-                const pt = layer.trail[i];
-                pt.life -= 0.055;
-                if (pt.life <= 0) {
-                    layer.trail.splice(i, 1);
-                    continue;
-                }
-                if (i > 0) {
-                    const prev = layer.trail[i - 1];
-                    ctx.save();
-                    ctx.globalAlpha = Math.max(0, pt.life * 0.72);
-                    ctx.strokeStyle = pt.color;
-                    ctx.lineWidth = pt.life * 5.5;
-                    ctx.lineCap = 'round';
-                    ctx.shadowBlur = 15;
-                    ctx.shadowColor = pt.color;
-                    ctx.beginPath();
-                    ctx.moveTo(prev.x, prev.y);
-                    ctx.lineTo(pt.x, pt.y);
-                    ctx.stroke();
-                    ctx.restore();
-                }
-            }
-
-            for (let i = layer.particles.length - 1; i >= 0; i--) {
-                const p = layer.particles[i];
-                p.update();
-                p.draw(ctx);
-                if (p.life <= 0) layer.particles.splice(i, 1);
-            }
-
-            for (let i = layer.ripples.length - 1; i >= 0; i--) {
-                const r = layer.ripples[i];
-                r.update();
-                r.draw(ctx);
-                if (r.life <= 0) layer.ripples.splice(i, 1);
-            }
-        }
-
-        function animate() {
-            const rect = card.getBoundingClientRect();
-            renderLayer(bgLayer, window.innerWidth, window.innerHeight, cursorGlow, 140);
-            renderLayer(cardLayer, rect.width, rect.height, cardInnerGlow, 105);
-            requestAnimationFrame(animate);
-        }
-        animate();
+        window.addEventListener('pointerdown', () => {
+            if (!trackStarted) startTrack();
+        }, { once: true, passive: true });
     </script>
-
 </body>
 </html>
