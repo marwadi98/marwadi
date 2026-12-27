@@ -293,8 +293,6 @@
 
         function startBgMusic() {
             if (!bgMusic) return;
-            bgMusic.muted = false;
-            bgMusic.volume = 1.0;
             bgMusic.play().then(() => {
                 musicStarted = true;
             }).catch(() => {});
@@ -304,7 +302,6 @@
             const audio = document.getElementById('clickAudio');
             if (audio) {
                 audio.currentTime = 0;
-                audio.volume = 1.0;
                 audio.play().catch(() => {});
             }
             if (!musicStarted) startBgMusic();
