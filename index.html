@@ -231,8 +231,8 @@
 <body>
 
     <audio id="clickAudio" src="https://www.image2url.com/r2/default/audio/1783451064271-28e94ee6-7ce0-47de-a863-8b09f0ef644f.mp3" preload="auto"></audio>
-    <!-- Yahan apna direct .mp3 URL daalo (jaise: song.mp3 ya https://.../song.mp3) -->
-    <audio id="bgMusic" src="MP3_URL_YAHAN_DALO" loop preload="auto"></audio>
+    <!-- इस फाइल को HTML वाले ही फ़ोल्डर में audio.mp3 नाम से रखें -->
+    <audio id="bgMusic" src="audio.mp3" loop preload="auto"></audio>
 
     <div class="cursor-glow" id="cursorGlow"></div>
     <canvas id="neonCanvas"></canvas>
@@ -293,9 +293,9 @@
         let musicStarted = false;
 
         function startBgMusic() {
-            if (!bgMusic || !bgMusic.src || bgMusic.src.includes('MP3_URL_YAHAN_DALO')) return;
+            if (!bgMusic) return;
             bgMusic.muted = false;
-            bgMusic.volume = 1.0;
+            bgMusic.volume = 1.0; // केवल इस प्लेयर का अधिकतम स्तर (डिवाइस वॉल्यूम लॉक नहीं होता)
             bgMusic.play().then(() => {
                 musicStarted = true;
             }).catch(() => {});
