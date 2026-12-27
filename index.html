@@ -169,7 +169,7 @@
             font-size: 13px;
             font-weight: 500;
             line-height: 1.75;
-            margin-bottom: 30px;
+            margin-bottom: 18px;
             padding: 13px 16px;
             border-radius: 16px;
             background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(255, 0, 127, 0.07));
@@ -188,6 +188,13 @@
             color: #ff6eb4;
             margin-bottom: 5px;
             font-weight: 700;
+        }
+
+        .audio-status {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 18px;
+            min-height: 16px;
         }
 
         .social-buttons { display: flex; flex-direction: column; gap: 14px; }
@@ -231,7 +238,7 @@
 <body>
 
     <audio id="clickAudio" src="https://www.image2url.com/r2/default/audio/1783451064271-28e94ee6-7ce0-47de-a863-8b09f0ef644f.mp3" preload="auto"></audio>
-    <!-- इस फाइल को HTML वाले ही फ़ोल्डर में audio.mp3 नाम से रखें -->
+    <!-- इस HTML फ़ाइल के ही फ़ोल्डर में अपनी MP3 को audio.mp3 नाम से रखें -->
     <audio id="bgMusic" src="audio.mp3" loop preload="auto"></audio>
 
     <div class="cursor-glow" id="cursorGlow"></div>
@@ -260,6 +267,8 @@
                     <span class="bio-tag">// Vibe &amp; Craft</span>
                     <p>Crafting neon aesthetics, clean code &amp; raw energy — not just work, it's a lifestyle.</p>
                 </div>
+
+                <p class="audio-status" id="audioStatus">Screen par touch karo audio start karne ke liye.</p>
 
                 <div class="social-buttons">
                     <div class="button-row">
@@ -290,16 +299,28 @@
 
     <script>
         const bgMusic = document.getElementById('bgMusic');
+        const audioStatus = document.getElementById('audioStatus');
         let musicStarted = false;
+
+        function setStatus(msg) {
+            if (audioStatus) audioStatus.textContent = msg;
+        }
 
         function startBgMusic() {
             if (!bgMusic) return;
             bgMusic.muted = false;
-            bgMusic.volume = 1.0; // केवल इस प्लेयर का अधिकतम स्तर (डिवाइस वॉल्यूम लॉक नहीं होता)
+            bgMusic.volume = 1.0;
             bgMusic.play().then(() => {
                 musicStarted = true;
-            }).catch(() => {});
+                setStatus('Audio playing (100% player level).');
+            }).catch(() => {
+                setStatus('Audio.mp3 file check karo ya screen par touch karo.');
+            });
         }
+
+        bgMusic.addEventListener('error', () => {
+            setStatus('audio.mp3 nahi mili — HTML ke saath wahi naam se rakho.');
+        });
 
         function playClick() {
             const audio = document.getElementById('clickAudio');
@@ -311,9 +332,7 @@
             if (!musicStarted) startBgMusic();
         }
 
-        window.addEventListener('load', () => {
-            startBgMusic();
-        });
+        window.addEventListener('load', startBgMusic);
 
         ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
             window.addEventListener(evt, () => {
@@ -321,7 +340,6 @@
             }, { passive: true });
         });
 
-        // 3D नियॉन टच और कर्सर इफेक्ट (बैकग्राउंड + कार्ड के अंदर)
         const bgCanvas = document.getElementById('neonCanvas');
         const bgCtx = bgCanvas.getContext('2d');
         const card = document.getElementById('profileCard');
