@@ -32,21 +32,24 @@
             width: 100%;
             height: 100%;
             z-index: 5;
-            pointer-events: none; /* ताकि बटन्स पर क्लिक करने में कोई दिक्कत न आए */
+            pointer-events: none;
         }
 
-        /* कर्सर के साथ घूमने वाली बड़ी सॉफ्ट नियॉन लाइट */
+        /* कर्सर / उंगली के साथ घूमने वाली बड़ी सॉफ्ट नियॉन लाइट */
         .cursor-glow {
             position: fixed;
-            width: 300px;
-            height: 300px;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 242, 254, 0.22) 0%, rgba(255, 0, 127, 0.12) 40%, transparent 70%);
-            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.28) 0%, rgba(255, 0, 127, 0.16) 42%, transparent 72%);
+            transform: translate3d(-50%, -50%, 0);
             pointer-events: none;
             z-index: 2;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            will-change: transform, opacity;
+            transition: opacity 0.45s ease;
         }
 
         /* बैकग्राउंड में स्मूथ लाइटिंग */
@@ -357,18 +360,30 @@
             }
         }
 
-        // 3D नियॉन टच और कर्सर इफेक्ट
         const canvas = document.getElementById('neonCanvas');
         const ctx = canvas.getContext('2d');
         const cursorGlow = document.getElementById('cursorGlow');
 
         let particles = [];
         let ripples = [];
+        let trailPoints = [];
         const colors = ['#00f2fe', '#ff007f', '#7c3aed', '#00ff87'];
 
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight / 2;
+        let currentX = targetX;
+        let currentY = targetY;
+        let isActive = false;
+        let idleTimer = null;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
         function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            canvas.style.width = window.innerWidth + 'px';
+            canvas.style.height = window.innerHeight + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
@@ -377,12 +392,12 @@
             constructor(x, y, burst = false) {
                 this.x = x;
                 this.y = y;
-                this.size = burst ? Math.random() * 5 + 2 : Math.random() * 4 + 1.5;
-                this.speedX = burst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 2;
-                this.speedY = burst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 2;
+                this.size = burst ? Math.random() * 5 + 2 : Math.random() * 4.5 + 1.8;
+                this.speedX = burst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 2.4;
+                this.speedY = burst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 2.4;
                 this.color = colors[Math.floor(Math.random() * colors.length)];
                 this.life = 1;
-                this.decay = burst ? 0.025 : 0.03;
+                this.decay = burst ? 0.024 : 0.028;
             }
             update() {
                 this.x += this.speedX;
@@ -394,7 +409,7 @@
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, this.life);
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = 15;
+                ctx.shadowBlur = 16;
                 ctx.shadowColor = this.color;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -407,20 +422,20 @@
             constructor(x, y) {
                 this.x = x;
                 this.y = y;
-                this.radius = 5;
-                this.maxRadius = 90;
+                this.radius = 6;
+                this.maxRadius = 96;
                 this.color = colors[Math.floor(Math.random() * colors.length)];
                 this.life = 1;
             }
             update() {
-                this.radius += 3.5;
+                this.radius += 3.8;
                 this.life = 1 - this.radius / this.maxRadius;
             }
             draw() {
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, this.life);
                 ctx.strokeStyle = this.color;
-                ctx.lineWidth = 2.5;
+                ctx.lineWidth = 2.6;
                 ctx.shadowBlur = 18;
                 ctx.shadowColor = this.color;
                 ctx.beginPath();
@@ -430,54 +445,91 @@
             }
         }
 
-        function spawnTrail(x, y) {
-            cursorGlow.style.left = x + 'px';
-            cursorGlow.style.top = y + 'px';
+        function keepGlowAlive() {
+            isActive = true;
             cursorGlow.style.opacity = '1';
-            for (let i = 0; i < 2; i++) {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                isActive = false;
+                cursorGlow.style.opacity = '0';
+            }, 900);
+        }
+
+        function spawnTrail(x, y) {
+            targetX = x;
+            targetY = y;
+            keepGlowAlive();
+
+            trailPoints.push({
+                x,
+                y,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                life: 1
+            });
+            if (trailPoints.length > 22) trailPoints.shift();
+
+            for (let i = 0; i < 3; i++) {
                 particles.push(new Particle(x, y, false));
             }
         }
 
         function spawnBurst(x, y) {
+            targetX = x;
+            targetY = y;
+            keepGlowAlive();
             ripples.push(new Ripple(x, y));
-            for (let i = 0; i < 12; i++) {
+            for (let i = 0; i < 14; i++) {
                 particles.push(new Particle(x, y, true));
             }
         }
 
         // PC माउस इवेंट्स
-        window.addEventListener('mousemove', (e) => {
+        window.addEventListener('pointermove', (e) => {
             spawnTrail(e.clientX, e.clientY);
-        });
-        window.addEventListener('mousedown', (e) => {
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', (e) => {
             spawnBurst(e.clientX, e.clientY);
-        });
-        window.addEventListener('mouseleave', () => {
+        }, { passive: true });
+
+        window.addEventListener('pointerleave', () => {
+            isActive = false;
             cursorGlow.style.opacity = '0';
         });
 
-        // मोबाइल टच इवेंट्स
-        window.addEventListener('touchstart', (e) => {
-            for (let touch of e.touches) {
-                spawnTrail(touch.clientX, touch.clientY);
-                spawnBurst(touch.clientX, touch.clientY);
-            }
-        }, { passive: true });
-
-        window.addEventListener('touchmove', (e) => {
-            for (let touch of e.touches) {
-                spawnTrail(touch.clientX, touch.clientY);
-            }
-        }, { passive: true });
-
-        window.addEventListener('touchend', () => {
-            cursorGlow.style.opacity = '0';
-        });
-
-        // एनिमेशन लूप
+        // एनिमेशन लूप (PC और मोबाइल दोनों के लिए एक जैसा स्मूथ)
         function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            // बड़े नियॉन ग्लो को स्मूथली फॉलो कराना
+            currentX += (targetX - currentX) * 0.16;
+            currentY += (targetY - currentY) * 0.16;
+            cursorGlow.style.transform = `translate3d(${currentX - 140}px, ${currentY - 140}px, 0)`;
+
+            // चमकती हुई नियॉन लकीर (Trail)
+            for (let i = trailPoints.length - 1; i >= 0; i--) {
+                const pt = trailPoints[i];
+                pt.life -= 0.055;
+                if (pt.life <= 0) {
+                    trailPoints.splice(i, 1);
+                    continue;
+                }
+                if (i > 0) {
+                    const prev = trailPoints[i - 1];
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, pt.life * 0.7);
+                    ctx.strokeStyle = pt.color;
+                    ctx.lineWidth = pt.life * 6;
+                    ctx.lineCap = 'round';
+                    ctx.shadowBlur = 16;
+                    ctx.shadowColor = pt.color;
+                    ctx.beginPath();
+                    ctx.moveTo(prev.x, prev.y);
+                    ctx.lineTo(pt.x, pt.y);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
 
             for (let i = particles.length - 1; i >= 0; i--) {
                 particles[i].update();
