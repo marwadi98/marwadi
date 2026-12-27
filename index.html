@@ -24,6 +24,31 @@
             position: relative;
         }
 
+        /* 3D नियॉन टच और कर्सर कैनवास */
+        #neonCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none; /* ताकि बटन्स पर क्लिक करने में कोई दिक्कत न आए */
+        }
+
+        /* कर्सर के साथ घूमने वाली बड़ी सॉफ्ट नियॉन लाइट */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.22) 0%, rgba(255, 0, 127, 0.12) 40%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
         /* बैकग्राउंड में स्मूथ लाइटिंग */
         .circle {
             position: absolute;
@@ -272,6 +297,10 @@
 
     <audio id="clickAudio" src="https://www.image2url.com/r2/default/audio/1783451064271-28e94ee6-7ce0-47de-a863-8b09f0ef644f.mp3" preload="auto"></audio>
 
+    <!-- कर्सर / टच लाइट इफेक्ट लेयर्स -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <canvas id="neonCanvas"></canvas>
+
     <!-- बैकग्राउंड लाइट्स -->
     <div class="circle circle1"></div>
     <div class="circle circle2"></div>
@@ -327,6 +356,144 @@
                 audio.play().catch(() => {});
             }
         }
+
+        // 3D नियॉन टच और कर्सर इफेक्ट
+        const canvas = document.getElementById('neonCanvas');
+        const ctx = canvas.getContext('2d');
+        const cursorGlow = document.getElementById('cursorGlow');
+
+        let particles = [];
+        let ripples = [];
+        const colors = ['#00f2fe', '#ff007f', '#7c3aed', '#00ff87'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y, burst = false) {
+                this.x = x;
+                this.y = y;
+                this.size = burst ? Math.random() * 5 + 2 : Math.random() * 4 + 1.5;
+                this.speedX = burst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 2;
+                this.speedY = burst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.life = 1;
+                this.decay = burst ? 0.025 : 0.03;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= this.decay;
+                if (this.size > 0.2) this.size -= 0.06;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.life);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Ripple {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = 5;
+                this.maxRadius = 90;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.life = 1;
+            }
+            update() {
+                this.radius += 3.5;
+                this.life = 1 - this.radius / this.maxRadius;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.life);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 18;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function spawnTrail(x, y) {
+            cursorGlow.style.left = x + 'px';
+            cursorGlow.style.top = y + 'px';
+            cursorGlow.style.opacity = '1';
+            for (let i = 0; i < 2; i++) {
+                particles.push(new Particle(x, y, false));
+            }
+        }
+
+        function spawnBurst(x, y) {
+            ripples.push(new Ripple(x, y));
+            for (let i = 0; i < 12; i++) {
+                particles.push(new Particle(x, y, true));
+            }
+        }
+
+        // PC माउस इवेंट्स
+        window.addEventListener('mousemove', (e) => {
+            spawnTrail(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousedown', (e) => {
+            spawnBurst(e.clientX, e.clientY);
+        });
+        window.addEventListener('mouseleave', () => {
+            cursorGlow.style.opacity = '0';
+        });
+
+        // मोबाइल टच इवेंट्स
+        window.addEventListener('touchstart', (e) => {
+            for (let touch of e.touches) {
+                spawnTrail(touch.clientX, touch.clientY);
+                spawnBurst(touch.clientX, touch.clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            for (let touch of e.touches) {
+                spawnTrail(touch.clientX, touch.clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            cursorGlow.style.opacity = '0';
+        });
+
+        // एनिमेशन लूप
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) particles.splice(i, 1);
+            }
+
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                ripples[i].update();
+                ripples[i].draw();
+                if (ripples[i].life <= 0) ripples.splice(i, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+        animate();
     </script>
 
 </body>
