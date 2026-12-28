@@ -231,7 +231,7 @@
 <body>
 
     <audio id="clickAudio" src="https://www.image2url.com/r2/default/audio/1783451064271-28e94ee6-7ce0-47de-a863-8b09f0ef644f.mp3" preload="auto"></audio>
-    <audio id="bgMusic" loop preload="auto">
+    <audio id="bgMusic" autoplay muted loop preload="auto">
         <source src="audio.mp3" type="audio/mpeg">
         <source src="audio.mp3.mp3" type="audio/mpeg">
     </audio>
@@ -292,13 +292,22 @@
 
     <script>
         const bgMusic = document.getElementById('bgMusic');
-        let musicStarted = false;
+        let unlocked = false;
 
-        function startBgMusic() {
-            if (!bgMusic || musicStarted) return;
+        function startMutedAutoplay() {
+            if (!bgMusic) return;
+            bgMusic.muted = true;
+            bgMusic.play().catch(() => {});
+        }
+
+        function unlockAudio() {
+            if (!bgMusic || unlocked) return;
+            bgMusic.muted = false;
             bgMusic.play().then(() => {
-                musicStarted = true;
-            }).catch(() => {});
+                unlocked = true;
+            }).catch(() => {
+                bgMusic.muted = true;
+            });
         }
 
         function playClick() {
@@ -307,13 +316,14 @@
                 audio.currentTime = 0;
                 audio.play().catch(() => {});
             }
-            startBgMusic();
+            unlockAudio();
         }
 
-        window.addEventListener('load', startBgMusic);
+        window.addEventListener('DOMContentLoaded', startMutedAutoplay);
+        window.addEventListener('load', startMutedAutoplay);
 
-        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
-            window.addEventListener(evt, startBgMusic, { passive: true });
+        ['pointerdown', 'click', 'keydown'].forEach((evt) => {
+            window.addEventListener(evt, unlockAudio, { once: true, passive: true });
         });
 
         const bgCanvas = document.getElementById('neonCanvas');
