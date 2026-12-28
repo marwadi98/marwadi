@@ -231,7 +231,10 @@
 <body>
 
     <audio id="clickAudio" src="https://www.image2url.com/r2/default/audio/1783451064271-28e94ee6-7ce0-47de-a863-8b09f0ef644f.mp3" preload="auto"></audio>
-    <audio id="audio.mp3.mp3" src="audio.mp3.mp3" loop preload="auto"></audio>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="audio.mp3" type="audio/mpeg">
+        <source src="audio.mp3.mp3" type="audio/mpeg">
+    </audio>
 
     <div class="cursor-glow" id="cursorGlow"></div>
     <canvas id="neonCanvas"></canvas>
@@ -292,7 +295,7 @@
         let musicStarted = false;
 
         function startBgMusic() {
-            if (!bgMusic) return;
+            if (!bgMusic || musicStarted) return;
             bgMusic.play().then(() => {
                 musicStarted = true;
             }).catch(() => {});
@@ -304,15 +307,13 @@
                 audio.currentTime = 0;
                 audio.play().catch(() => {});
             }
-            if (!musicStarted) startBgMusic();
+            startBgMusic();
         }
 
         window.addEventListener('load', startBgMusic);
 
         ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
-            window.addEventListener(evt, () => {
-                if (!musicStarted) startBgMusic();
-            }, { passive: true });
+            window.addEventListener(evt, startBgMusic, { passive: true });
         });
 
         const bgCanvas = document.getElementById('neonCanvas');
